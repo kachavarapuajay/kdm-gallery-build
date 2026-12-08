@@ -8,6 +8,9 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
     steps:
       - uses: actions/checkout@v4
 
@@ -59,3 +62,19 @@ jobs:
           name: kdm-gallery-apk
           path: gallery/app/build/outputs/apk/foss/release/*.apk
           if-no-files-found: error
+
+      # Publish the APK back into the repo so it can be fetched without the
+      # Actions API (the connected integration cannot read artifacts).
+      - name: Publish APK to artifacts branch
+        if: always()
+        run: |
+          APK=$(ls gallery/app/build/outputs/apk/foss/release/*.apk 2>/dev/null | head -1)
+          if [ -z "$APK" ]; then echo "no APK produced"; exit 1; fi
+          git config user.name "kdm-build-bot"
+          git config user.email "build@kdm.local"
+          git checkout --orphan artifacts-tmp 2>/dev/null || git checkout -B artifacts-tmp
+          git rm -rf . --quiet 2>/dev/null || true
+          cp "$APK" KDM-Gallery.apk
+          git add -f KDM-Gallery.apk
+          git commit -m "KDM Gallery build ${GITHUB_RUN_NUMBER}"
+          git push origin HEAD:artifacts --force
