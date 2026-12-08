@@ -1,0 +1,27 @@
+<resources>
+
+    <style name="AppTheme" parent="AppTheme.Base">
+        <item name="android:windowAnimationStyle">@style/KdmWindowAnimations</item>
+    </style>
+
+    <style name="CustomBottomSheetDialogTheme" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/CustomBottomSheetStyle</item>
+    </style>
+
+    <style name="CustomBottomSheetStyle" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="FullScreenTheme.Base" parent="AppTheme">
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+    </style>
+
+    <style name="FullScreenTheme" parent="FullScreenTheme.Base" />
+    <style name="KdmWindowAnimations">
+        <item name="android:activityOpenEnterAnimation">@anim/kdm_slide_up</item>
+        <item name="android:activityOpenExitAnimation">@anim/kdm_fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/kdm_fade_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/kdm_slide_down</item>
+    </style>
+</resources>
