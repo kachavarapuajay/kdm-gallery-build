@@ -46,6 +46,15 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         }
 
         post {
+            // KDM: show icons in the overflow (3-dot) popup
+            runCatching {
+                val menu = binding.topToolbar.menu
+                menu.javaClass
+                    .getDeclaredMethod("setOptionalIconsVisible", Boolean::class.javaPrimitiveType)
+                    .apply { isAccessible = true }
+                    .invoke(menu, true)
+            }
+
             binding.topToolbarSearch.setOnFocusChangeListener { v, hasFocus ->
                 if (hasFocus) {
                     openSearch()

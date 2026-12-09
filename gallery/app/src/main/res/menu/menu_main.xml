@@ -24,42 +24,42 @@
         android:title="@string/filter_media"
         app:showAsAction="ifRoom" />
     <item
-        android:id="@+id/change_view_type"
+        android:id="@+id/change_view_type" android:icon="@drawable/ic_info_vector"
         android:showAsAction="never"
         android:title="@string/change_view_type"
         app:showAsAction="never" />
     <item
-        android:id="@+id/temporarily_show_hidden"
+        android:id="@+id/temporarily_show_hidden" android:icon="@drawable/ic_info_vector"
         android:showAsAction="never"
         android:title="@string/temporarily_show_hidden"
         app:showAsAction="never" />
     <item
-        android:id="@+id/stop_showing_hidden"
+        android:id="@+id/stop_showing_hidden" android:icon="@drawable/ic_info_vector"
         android:showAsAction="never"
         android:title="@string/stop_showing_hidden"
         app:showAsAction="never" />
     <item
-        android:id="@+id/temporarily_show_excluded"
+        android:id="@+id/temporarily_show_excluded" android:icon="@drawable/ic_explore_off_vector"
         android:showAsAction="never"
         android:title="@string/temporarily_show_excluded"
         app:showAsAction="never" />
     <item
-        android:id="@+id/stop_showing_excluded"
+        android:id="@+id/stop_showing_excluded" android:icon="@drawable/ic_explore_off_vector"
         android:showAsAction="never"
         android:title="@string/stop_showing_excluded"
         app:showAsAction="never" />
     <item
-        android:id="@+id/set_as_default_folder"
+        android:id="@+id/set_as_default_folder" android:icon="@drawable/ic_folders_vector"
         android:showAsAction="never"
         android:title="@string/set_as_default_folder"
         app:showAsAction="never" />
     <item
-        android:id="@+id/create_new_folder"
+        android:id="@+id/create_new_folder" android:icon="@drawable/ic_folders_vector"
         android:showAsAction="never"
         android:title="@string/create_new_folder"
         app:showAsAction="never" />
     <item
-        android:id="@+id/open_recycle_bin"
+        android:id="@+id/open_recycle_bin" android:icon="@drawable/ic_info_vector"
         android:showAsAction="never"
         android:title="@string/open_the_recycle_bin"
         app:showAsAction="never" />
