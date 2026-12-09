@@ -78,9 +78,8 @@ fun ComponentActivity.checkWhatsNewCompose(releases: List<Release>, currVersion:
     baseConfig.lastVersion = currVersion
 }
 
-const val DEVELOPER_PLAY_STORE_URL = "https://play.google.com/store/apps/dev?id=7297838378654322558"
-const val FAKE_VERSION_APP_LABEL =
-    "You are using a fake version of the app. For your own safety download the original one from www.fossify.org. Thanks"
+const val DEVELOPER_PLAY_STORE_URL = ""
+const val FAKE_VERSION_APP_LABEL = ""
 
 fun Context.fakeVersionCheck(
     showConfirmationDialog: () -> Unit
