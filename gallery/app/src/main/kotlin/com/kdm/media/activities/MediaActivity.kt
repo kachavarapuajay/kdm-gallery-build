@@ -156,7 +156,10 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         findViewById<android.view.View>(R.id.kdm_nav_albums)?.setOnClickListener {
-            startActivity(android.content.Intent(this, MainActivity::class.java))
+            startActivity(
+                android.content.Intent(this, MainActivity::class.java)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            )
             finish()
         }
 
