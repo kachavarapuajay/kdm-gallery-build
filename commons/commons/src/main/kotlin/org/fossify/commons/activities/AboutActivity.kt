@@ -62,6 +62,10 @@ class AboutActivity : BaseComposeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.kdm_about)
+        runCatching {
+            val version = packageManager.getPackageInfo(packageName, 0).versionName
+            findViewById<android.widget.TextView>(R.id.kdm_about_version)?.text = "Version $version"
+        }
     }
 
     private fun getGithubUrl(): String {
