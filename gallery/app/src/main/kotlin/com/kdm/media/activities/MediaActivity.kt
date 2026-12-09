@@ -155,6 +155,10 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        findViewById<android.view.View>(R.id.kdm_nav_albums)?.setOnClickListener {
+            startActivity(android.content.Intent(this, MainActivity::class.java))
+            finish()
+        }
 
         intent.apply {
             mIsGetImageIntent = getBooleanExtra(GET_IMAGE_INTENT, false)

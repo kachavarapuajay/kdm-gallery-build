@@ -201,6 +201,7 @@ class MainActivity : SimpleActivity(), DirectoryOperationsListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        findViewById<android.view.View>(R.id.kdm_nav_photos)?.setOnClickListener { showAllMedia() }
         appLaunched(BuildConfig.APPLICATION_ID)
 
         if (savedInstanceState == null) {
