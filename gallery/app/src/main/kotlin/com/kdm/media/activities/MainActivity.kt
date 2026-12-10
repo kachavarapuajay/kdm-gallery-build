@@ -699,7 +699,7 @@ class MainActivity : SimpleActivity(), DirectoryOperationsListener {
             } else {
                 hideKeyboard()
                 startActivity(this)
-                finish()
+                // KDM: keep the albums screen in the back stack so the nav pill can return to it
             }
         }
     }

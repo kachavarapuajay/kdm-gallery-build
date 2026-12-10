@@ -173,10 +173,10 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
             findViewById<android.widget.TextView>(R.id.kdm_nav_albums)?.setTextColor(if (0 == 1) active else contrast)
         }
         findViewById<android.view.View>(R.id.kdm_nav_albums)?.setOnClickListener {
-            startActivity(
-                android.content.Intent(this, MainActivity::class.java)
-                    .addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            )
+            config.showAll = false
+            if (isTaskRoot) {
+                startActivity(android.content.Intent(this, MainActivity::class.java))
+            }
             finish()
         }
 
