@@ -27,6 +27,9 @@ import org.fossify.commons.extensions.getFilenameFromPath
 import org.fossify.commons.extensions.getIsPathDirectory
 import org.fossify.commons.extensions.getLatestMediaByDateId
 import org.fossify.commons.extensions.getLatestMediaId
+import org.fossify.commons.extensions.getContrastColor
+import org.fossify.commons.extensions.adjustAlpha
+import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.getTimeFormat
@@ -155,6 +158,20 @@ class MediaActivity : SimpleActivity(), MediaOperationsListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        // KDM: theme the floating bottom nav with the app's real colours
+        findViewById<android.view.View>(R.id.kdm_bottom_nav)?.let { nav ->
+            val bg = getProperBackgroundColor()
+            val contrast = bg.getContrastColor()
+            val density = resources.displayMetrics.density
+            nav.background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = 40f * density
+                setColor(bg)
+                setStroke(density.toInt().coerceAtLeast(1), contrast.adjustAlpha(0.15f))
+            }
+            val active = getProperPrimaryColor()
+            findViewById<android.widget.TextView>(R.id.kdm_nav_photos)?.setTextColor(if (0 == 0) active else contrast)
+            findViewById<android.widget.TextView>(R.id.kdm_nav_albums)?.setTextColor(if (0 == 1) active else contrast)
+        }
         findViewById<android.view.View>(R.id.kdm_nav_albums)?.setOnClickListener {
             startActivity(
                 android.content.Intent(this, MainActivity::class.java)

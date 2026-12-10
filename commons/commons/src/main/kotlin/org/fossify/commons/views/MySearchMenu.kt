@@ -45,8 +45,9 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
             }
         }
 
-        post {
-            // KDM: show icons in the overflow (3-dot) popup
+        // KDM: keep the overflow (3-dot) icons visible. The menu is inflated after
+        // setupMenu() runs, so re-apply the flag a few times as it settles.
+        val showOverflowIcons = Runnable {
             runCatching {
                 val menu = binding.topToolbar.menu
                 menu.javaClass
@@ -54,7 +55,10 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
                     .apply { isAccessible = true }
                     .invoke(menu, true)
             }
+        }
+        listOf(0L, 300L, 900L, 2000L).forEach { postDelayed(showOverflowIcons, it) }
 
+        post {
             binding.topToolbarSearch.setOnFocusChangeListener { v, hasFocus ->
                 if (hasFocus) {
                     openSearch()
